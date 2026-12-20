@@ -72,78 +72,68 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-navy: var(--navy);
+  --color-royal: var(--royal);
+  --color-sky: var(--sky);
+  --color-mist: var(--mist);
+  --color-success: var(--success);
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", ui-sans-serif, sans-serif;
+  --shadow-soft: 0 1px 2px oklch(0.3 0.1 260 / 6%), 0 12px 32px -12px oklch(0.45 0.18 262 / 22%);
+  --shadow-float: 0 2px 4px oklch(0.3 0.1 260 / 8%), 0 28px 60px -20px oklch(0.45 0.2 262 / 38%);
 }
 
+/* White and blue only: off-white base, sky, royal blue, deep navy. */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: var(--card);
-  --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
-}
+  --radius: 1rem;
+  --navy: oklch(0.3 0.105 260);
+  --royal: oklch(0.546 0.215 262.9);
+  --sky: oklch(0.828 0.101 230);
+  --mist: oklch(0.955 0.025 235);
+  --success: oklch(0.6 0.14 155);
 
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
+  --background: oklch(0.988 0.005 240);
+  --foreground: var(--navy);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--navy);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --primary: var(--royal);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: var(--mist);
+  --secondary-foreground: var(--navy);
+  --muted: oklch(0.968 0.012 240);
+  --muted-foreground: oklch(0.47 0.07 258);
+  --accent: var(--mist);
+  --accent-foreground: var(--navy);
+  --destructive: oklch(0.577 0.225 27);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.9 0.035 240);
+  --input: oklch(0.88 0.045 240);
+  --ring: var(--royal);
+  --chart-1: var(--royal);
+  --chart-2: var(--sky);
+  --chart-3: var(--navy);
+  --chart-4: oklch(0.7 0.15 245);
+  --chart-5: oklch(0.9 0.05 235);
+  --sidebar: oklch(0.984 0.006 240);
+  --sidebar-foreground: var(--navy);
+  --sidebar-primary: var(--royal);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: var(--mist);
+  --sidebar-accent-foreground: var(--navy);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--royal);
+
+  /* Ombre: white -> light blue -> royal blue */
+  --gradient-ombre: linear-gradient(135deg, oklch(1 0 0) 0%, var(--sky) 48%, var(--royal) 100%);
+  --gradient-ombre-soft: linear-gradient(
+    160deg,
+    oklch(1 0 0) 0%,
+    oklch(0.95 0.035 232) 55%,
+    oklch(0.86 0.085 240) 100%
+  );
+  --gradient-liquid: linear-gradient(120deg, oklch(0.72 0.14 238) 0%, var(--royal) 55%, oklch(0.42 0.17 264) 100%);
 }
 
 @layer base {
@@ -151,8 +141,271 @@
     border-color: var(--color-border);
   }
 
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--royal);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Liquid background ---------- */
+/* Blobs are soft radial gradients moved with transform only (no filter blur), so they
+   stay on the compositor and never cost a repaint. */
+.liquid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(180deg, oklch(1 0 0) 0%, oklch(0.975 0.014 238) 60%, oklch(0.94 0.04 236) 100%);
+  contain: strict;
+}
+
+.liquid-blob {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  animation: blob-drift var(--blob-duration, 26s) ease-in-out infinite alternate;
+}
+
+.liquid-blob--sky {
+  background: radial-gradient(closest-side, oklch(0.828 0.101 230 / 62%), oklch(0.828 0.101 230 / 0%));
+}
+
+.liquid-blob--royal {
+  background: radial-gradient(closest-side, oklch(0.546 0.215 262.9 / 34%), oklch(0.546 0.215 262.9 / 0%));
+}
+
+.liquid-blob--pale {
+  background: radial-gradient(closest-side, oklch(0.9 0.06 235 / 80%), oklch(0.9 0.06 235 / 0%));
+}
+
+@keyframes blob-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  35% {
+    transform: translate3d(var(--blob-x1, 6vw), var(--blob-y1, -5vh), 0) scale(1.16, 0.92) rotate(18deg);
+  }
+  70% {
+    transform: translate3d(var(--blob-x2, -5vw), var(--blob-y2, 7vh), 0) scale(0.9, 1.12) rotate(-12deg);
+  }
+  100% {
+    transform: translate3d(var(--blob-x3, 3vw), var(--blob-y3, 3vh), 0) scale(1.08) rotate(8deg);
+  }
+}
+
+/* ---------- Surfaces ---------- */
+@utility glass {
+  background: oklch(1 0 0 / 68%);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid oklch(1 0 0 / 75%);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Opaque-ish card for long lists: no backdrop filter, so scrolling stays smooth. */
+@utility surface {
+  background: oklch(1 0 0 / 88%);
+  border: 1px solid oklch(0.9 0.04 238 / 80%);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Ombre border: gradient ring around a white body. */
+@utility ombre-border {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(oklch(1 0 0 / 96%), oklch(0.985 0.012 238 / 96%)) padding-box,
+    linear-gradient(140deg, oklch(1 0 0), var(--sky) 40%, var(--royal)) border-box;
+}
+
+@utility bg-ombre {
+  background-image: var(--gradient-ombre);
+}
+
+@utility bg-ombre-soft {
+  background-image: var(--gradient-ombre-soft);
+}
+
+@utility bg-liquid {
+  background-image: var(--gradient-liquid);
+}
+
+@utility text-ombre {
+  background-image: linear-gradient(100deg, var(--navy) 0%, var(--royal) 55%, oklch(0.68 0.15 238) 100%);
+  background-clip: text;
+  color: transparent;
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@utility shadow-float {
+  box-shadow: var(--shadow-float);
+}
+
+/* ---------- Liquid button ---------- */
+.btn-liquid {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: oklch(1 0 0);
+  background-image: var(--gradient-liquid);
+  background-size: 180% 180%;
+  background-position: 0% 50%;
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 35%),
+    0 10px 24px -10px oklch(0.546 0.215 262.9 / 70%);
+  transition:
+    background-position 500ms ease,
+    transform 180ms ease,
+    box-shadow 250ms ease;
+}
+
+.btn-liquid:hover:not(:disabled) {
+  background-position: 100% 50%;
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 40%),
+    0 16px 30px -12px oklch(0.546 0.215 262.9 / 80%);
+}
+
+.btn-liquid:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-liquid:disabled {
+  cursor: not-allowed;
+}
+
+.btn-liquid:disabled:not([data-loading="true"]) {
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+/* Loading: two waves rise and roll through the button. */
+.btn-liquid[data-loading="true"]::before,
+.btn-liquid[data-loading="true"]::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -50%;
+  width: 200%;
+  aspect-ratio: 1;
+  top: 30%;
+  border-radius: 42%;
+  background: oklch(1 0 0 / 22%);
+  animation: liquid-wave 3.2s linear infinite;
+}
+
+.btn-liquid[data-loading="true"]::after {
+  top: 45%;
+  border-radius: 38%;
+  background: oklch(0.828 0.101 230 / 30%);
+  animation-duration: 4.6s;
+  animation-direction: reverse;
+}
+
+@keyframes liquid-wave {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.liquid-dots {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.liquid-dots > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: liquid-dot 1s ease-in-out infinite;
+}
+
+.liquid-dots > span:nth-child(2) {
+  animation-delay: 0.14s;
+}
+
+.liquid-dots > span:nth-child(3) {
+  animation-delay: 0.28s;
+}
+
+@keyframes liquid-dot {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  40% {
+    transform: translateY(-5px) scale(0.85, 1.2);
+  }
+  70% {
+    transform: translateY(1px) scale(1.25, 0.75);
+  }
+}
+
+/* The active-tab blob wobbles slightly so it reads as liquid, not a pill. */
+.tab-blob {
+  background-image: var(--gradient-liquid);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 40%),
+    0 8px 18px -8px oklch(0.546 0.215 262.9 / 75%);
+  animation: blob-morph 7s ease-in-out infinite;
+}
+
+@keyframes blob-morph {
+  0%,
+  100% {
+    border-radius: 999px 999px 999px 999px / 999px 999px 999px 999px;
+  }
+  33% {
+    border-radius: 58% 42% 46% 54% / 62% 48% 52% 38%;
+  }
+  66% {
+    border-radius: 44% 56% 60% 40% / 46% 60% 40% 54%;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(100deg, oklch(0.95 0.025 238) 20%, oklch(0.985 0.01 238) 45%, oklch(0.95 0.025 238) 70%);
+  background-size: 220% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -220% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-blob,
+  .tab-blob,
+  .skeleton-shimmer,
+  .liquid-dots > span,
+  .btn-liquid[data-loading="true"]::before,
+  .btn-liquid[data-loading="true"]::after {
+    animation: none;
   }
 }

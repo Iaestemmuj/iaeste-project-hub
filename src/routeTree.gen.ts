@@ -10,33 +10,84 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as AuthenticatedAcOffersRouteImport } from './routes/_authenticated/ac-offers'
+import { Route as AuthenticatedCobeOffersRouteImport } from './routes/_authenticated/cobe-offers'
+import { Route as AuthenticatedGuidelinesRouteImport } from './routes/_authenticated/guidelines'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRoute = AuthenticatedRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAcOffersRoute = AuthenticatedAcOffersRouteImport.update({
+  id: '/ac-offers',
+  path: '/ac-offers',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedCobeOffersRoute = AuthenticatedCobeOffersRouteImport.update({
+  id: '/cobe-offers',
+  path: '/cobe-offers',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedGuidelinesRoute = AuthenticatedGuidelinesRouteImport.update({
+  id: '/guidelines',
+  path: '/guidelines',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/ac-offers': typeof AuthenticatedAcOffersRoute
+  '/cobe-offers': typeof AuthenticatedCobeOffersRoute
+  '/guidelines': typeof AuthenticatedGuidelinesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/ac-offers': typeof AuthenticatedAcOffersRoute
+  '/cobe-offers': typeof AuthenticatedCobeOffersRoute
+  '/guidelines': typeof AuthenticatedGuidelinesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteWithChildren
+  '/login': typeof LoginRoute
+  '/_authenticated/ac-offers': typeof AuthenticatedAcOffersRoute
+  '/_authenticated/cobe-offers': typeof AuthenticatedCobeOffersRoute
+  '/_authenticated/guidelines': typeof AuthenticatedGuidelinesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/login' | '/ac-offers' | '/cobe-offers' | '/guidelines'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/login' | '/ac-offers' | '/cobe-offers' | '/guidelines'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/login'
+    | '/_authenticated/ac-offers'
+    | '/_authenticated/cobe-offers'
+    | '/_authenticated/guidelines'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
+  LoginRoute: typeof LoginRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +99,64 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/ac-offers': {
+      id: '/_authenticated/ac-offers'
+      path: '/ac-offers'
+      fullPath: '/ac-offers'
+      preLoaderRoute: typeof AuthenticatedAcOffersRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/cobe-offers': {
+      id: '/_authenticated/cobe-offers'
+      path: '/cobe-offers'
+      fullPath: '/cobe-offers'
+      preLoaderRoute: typeof AuthenticatedCobeOffersRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/guidelines': {
+      id: '/_authenticated/guidelines'
+      path: '/guidelines'
+      fullPath: '/guidelines'
+      preLoaderRoute: typeof AuthenticatedGuidelinesRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
+interface AuthenticatedRouteChildren {
+  AuthenticatedAcOffersRoute: typeof AuthenticatedAcOffersRoute
+  AuthenticatedCobeOffersRoute: typeof AuthenticatedCobeOffersRoute
+  AuthenticatedGuidelinesRoute: typeof AuthenticatedGuidelinesRoute
+}
+
+const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedAcOffersRoute: AuthenticatedAcOffersRoute,
+  AuthenticatedCobeOffersRoute: AuthenticatedCobeOffersRoute,
+  AuthenticatedGuidelinesRoute: AuthenticatedGuidelinesRoute,
+}
+
+const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
+  AuthenticatedRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRoute: AuthenticatedRouteWithChildren,
+  LoginRoute: LoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
